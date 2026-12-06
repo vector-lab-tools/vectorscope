@@ -26,7 +26,7 @@
 
 
 
-Vectorscope is a web-based research instrument that enables scholars and researchers to examine the internal geometry of open-weight language models. It loads a model locally, inspects its embedding tables and projection heads, traces token representations through transformer layers, visualises attention patterns, and analyses the material grain of learned geometry. Twelve operations are grouped under three analytical postures: inspect, trace, and critique, including contrastive activation extraction for identifying rhetorical patterns as directions in representation space.
+Vectorscope is a web-based research instrument that enables scholars and researchers to examine the internal geometry of open-weight language models. It loads a model locally, inspects its embedding tables and projection heads, traces token representations through transformer layers, visualises attention patterns, and analyses the material grain of learned geometry. Thirteen operations are grouped under three analytical postures: inspect, trace, and critique, including contrastive activation extraction for identifying rhetorical patterns as directions in representation space.
 
 The tool is designed for critical and empirical inquiry into the internal structure of language models, not engineering evaluation. Where existing model-inspection tools (BertViz, TransformerLens, Baukit) focus on mechanistic interpretability for alignment research, Vectorscope treats the vector space as a *medium* to be examined: its grain, its geometry, its ideological affordances.
 

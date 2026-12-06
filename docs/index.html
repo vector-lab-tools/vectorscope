@@ -79,7 +79,7 @@
   /* Hero */
   .hero { border-bottom: 1px solid var(--rule); }
   .hero .wrap { padding-block: 72px 60px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
-  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 14px; }
+  .eyebrow { font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
   h1 { font-family: var(--display); font-weight: 600; font-size: clamp(52px, 9vw, 92px); line-height: .96; margin: 0 0 18px; letter-spacing: -.01em; }
   h1 em { font-style: italic; color: var(--accent); }
   .lede { font-size: 20px; color: var(--ink); margin: 0 0 12px; max-width: 34ch; }
@@ -95,7 +95,6 @@
 
   /* Sections */
   section { padding-block: 60px; border-bottom: 1px solid var(--rule); }
-  .num { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 10px; }
   h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 42px); line-height: 1.08; margin: 0 0 22px; max-width: 24ch; text-wrap: balance; }
   h3 { font-family: var(--display); font-weight: 600; font-size: 25px; margin: 0 0 6px; }
   .prose p { max-width: 68ch; }
@@ -105,9 +104,9 @@
   /* Mode blocks */
   .mode { display: grid; grid-template-columns: 1fr 1.1fr; gap: 34px; align-items: start; padding-block: 30px; border-top: 1px dashed var(--rule); }
   .mode:first-of-type { border-top: none; }
+  .mode > *, .thumbs > *, .worked > * { min-width: 0; }
   .mode.flip { grid-template-columns: 1.1fr 1fr; }
   .mode.flip .mode-copy { order: 2; }
-  .mode-copy .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .mode-copy p { color: var(--muted); font-size: 16.5px; max-width: 46ch; margin: 8px 0 0; }
   figure { margin: 0; }
   figure a { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
@@ -117,33 +116,28 @@
 
   /* Worked example */
   .worked { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; }
-  .readout { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); }
-  .readout h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .readout { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
+  .readout h4 { font-family: var(--serif); font-weight: 400; font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
   .tok { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; font-family: var(--mono); font-size: 14px; }
   .bar { height: 10px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; }
   .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #5fa0bf, var(--accent)); }
   .tok b { color: var(--ink); }
   .tok .pct { color: var(--accent-text); font-variant-numeric: tabular-nums; }
 
-  /* Setup / providers */
-  .providers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
-  @media (max-width: 720px) { .providers { grid-template-columns: 1fr; } }
-  .prov { background: var(--surface); border: 1px solid var(--rule); border-radius: 11px; padding: 16px 18px; box-shadow: var(--shadow); }
-  .prov h4 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pill { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; }
-  .pill.yes { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--rule)); }
-  .pill.no { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); }
-  .prov p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .prov .key { font-family: var(--mono); font-size: 12.5px; color: var(--ink); background: var(--surface-alt); border-radius: 6px; padding: 1px 6px; }
-  .prov a { font-size: 14px; }
-  .note { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 22px 0 0; box-shadow: var(--shadow); }
+  /* Setup */
+  .key { font-family: var(--mono); font-size: .85em; background: var(--surface-alt); border-radius: 6px; padding: 1px 6px; }
+  .note { border: 1px solid var(--rule); background: var(--surface); border-radius: 10px; padding: 14px 18px; margin: 22px 0 0; }
+  .note p { margin: 0; }
   .note strong { color: var(--accent-text); }
   pre { background: var(--ink); color: #f3f1e8; border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; margin: 14px 0 0; }
   :root[data-theme="dark"] pre, :root:not([data-theme="light"]) pre { background: #050a10; }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) pre { background: #141b22; } }
-  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0 0; }
-  ol.steps > li { counter-increment: s; position: relative; padding-left: 42px; margin-bottom: 16px; max-width: 70ch; }
-  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 14px; display: grid; place-items: center; }
+  .steps { padding-left: 0; list-style: none; margin: 10px 0 0; max-width: 70ch; }
+  .steps > li { padding-block: 12px; border-top: 1px solid var(--rule); }
+  .steps > li:first-child { border-top: none; }
+  ol.steps { counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 34px; }
+  ol.steps > li::before { content: counter(s) "."; position: absolute; left: 0; color: var(--accent-text); font-weight: 600; }
 
   footer.site { padding-block: 40px 56px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; }
@@ -207,10 +201,9 @@
 
   <section id="about">
     <div class="wrap">
-      <p class="num">01 · About</p>
-      <h2>Treat the vector medium as something you can read.</h2>
+      <h2>About: treat the vector medium as something you can read</h2>
       <div class="prose">
-        <p>Vectorscope is a workbench for the critical examination of open-weight large language models. It loads one model into memory on your own machine and gives you twelve operations across three analytical postures: inspect the static matrices (embeddings, projection head, weight comparison, attention), trace a sequence through the pipeline (token trajectory, layer probe, full trace, generation vector, manifold formation), and critique the geometry through intervention (contrastive activation extraction and forward-pass steering).</p>
+        <p>Vectorscope is a workbench for the critical examination of open-weight large language models. It loads one model into memory on your own machine and gives you thirteen operations across three analytical postures: inspect the static matrices (embeddings, projection head, weight comparison, attention), trace a sequence through the pipeline (token trajectory, layer probe, full trace, generation vector, manifold formation), and critique the geometry (vocabulary map, isotropy analysis, precision degradation, grammar steering).</p>
         <p>What makes it different from mechanistic interpretability dashboards is the orientation. The vector space is treated as a medium with a grain, not as a diagnostic surface. Where tools like TransformerLens and BertViz are instruments for alignment research, Vectorscope is an instrument for reading what a model is: its geometry, its training residues, its ideological affordances.</p>
         <p>Only open-weight models. Commercial APIs do not expose embeddings, hidden states or attention; the internal geometry Vectorscope visualises simply does not exist through those endpoints. Vectorscope is free software under the GPL-3.0-or-later licence and part of the <a href="https://vector-lab-tools.github.io">Vector Lab</a>.</p>
         <p style="margin-top:1.4em"><a href="https://zenodo.org/badge/latestdoi/1210919785"><img src="https://zenodo.org/badge/1210919785.svg" alt="Zenodo DOI for the latest archived release" style="display:inline;border:0;box-shadow:none;border-radius:0;margin:0;vertical-align:middle"></a></p>
@@ -221,25 +214,22 @@
 
   <section id="modes">
     <div class="wrap">
-      <p class="num">02 · Modes</p>
-      <h2>Three postures: Inspect, Trace, Critique.</h2>
+      <h2>Three modes: Inspect, Trace, Critique</h2>
       <p class="lead-in">Each image links to a full-resolution screenshot. The views below use GPT-2 124M, which is small, ungated and fast enough to run on CPU.</p>
 
       <div class="mode">
         <div class="mode-copy">
-          <span class="tag">Inspect</span>
-          <h3>The matrices themselves</h3>
-          <p>The input embedding table, the output projection head, their alignment, and per-head attention. The static objects a model carries before any input arrives. Mean norms, cosine structure, nearest-neighbour lookups token by token.</p>
+          <h3>Inspect: the matrices themselves</h3>
+          <p>The input embedding table, the output projection head, their alignment, and per-head attention. The static objects a model carries before any input arrives. Mean norm, effective rank, isotropy, and the cosine between each token's input and output vectors.</p>
         </div>
         <figure>
-          <a href="screenshots/02-inspect-embedding-table.png"><img src="screenshots/web/02-inspect-embedding-table.webp" alt="The Embedding Table view: norm histogram, pairwise cosine heatmap, nearest-neighbour list for a selected token." width="1600" height="1000" loading="lazy"></a>
+          <a href="screenshots/02-inspect-embedding-table.png"><img src="screenshots/web/02-inspect-embedding-table.webp" alt="The Embedding Table view: matrix statistics, a 3D projection of sampled tokens, and the norm distribution." width="1600" height="1000" loading="lazy"></a>
         </figure>
       </div>
 
       <div class="mode flip">
         <div class="mode-copy">
-          <span class="tag">Trace</span>
-          <h3>The pipeline, moving</h3>
+          <h3>Trace: the pipeline, moving</h3>
           <p>Send a sequence through the model and instrument the forward pass. Watch one token travel the residual stream from layer to layer, probe hidden states at a chosen depth, stream the whole pipeline as NDJSON, or scrub autoregressive generation one step at a time. The Manifold Formation view plays layer-by-layer PCA as animation.</p>
         </div>
         <div class="thumbs">
@@ -250,12 +240,11 @@
 
       <div class="mode">
         <div class="mode-copy">
-          <span class="tag">Critique</span>
-          <h3>Steering vectors, in and out</h3>
+          <h3>Critique: steering vectors, in and out</h3>
           <p>The Critique group implements contrastive activation addition. Phase 1 extracts a steering vector from paired positive and negative prompts. Phase 2 adds that vector back into the residual stream at a chosen layer, scaled by a coefficient, and lets you compare the baseline and steered completions side by side.</p>
         </div>
         <div class="thumbs">
-          <figure><a href="screenshots/05-critique-phase1.png"><img src="screenshots/web/05-critique-phase1.webp" alt="Grammar Steering phase 1: extraction readout with vector norm and nearest tokens." width="1600" height="1000" loading="lazy"></a></figure>
+          <figure><a href="screenshots/05-critique-phase1.png"><img src="screenshots/web/05-critique-phase1.webp" alt="Grammar Steering phase 1: extraction readout with steering norm and separability by layer." width="1600" height="1000" loading="lazy"></a></figure>
           <figure><a href="screenshots/06-critique-phase2.png"><img src="screenshots/web/06-critique-phase2.webp" alt="Grammar Steering phase 2: baseline and steered completions, scrubber for coefficient." width="1600" height="1000" loading="lazy"></a></figure>
         </div>
       </div>
@@ -264,25 +253,24 @@
 
   <section id="example">
     <div class="wrap">
-      <p class="num">03 · A worked moment</p>
-      <h2>Nearest neighbours of "king" in GPT-2.</h2>
+      <h2>A worked example: "king" through the layers of GPT-2</h2>
       <div class="worked">
         <div class="prose">
-          <p>Load GPT-2 124M, open Inspect, Embedding Table, type <span class="mono">king</span> into the nearest-neighbours box and press return. The panel lists the ten tokens closest to <span class="mono">king</span> in the input embedding matrix, by cosine distance, with their similarities.</p>
-          <p>The ranking reads like a thesaurus with a weighted history: the regal cluster first, then the Middle Eastern honorifics the WebText corpus happens to carry, then an English surname with a capital K. GPT-2's input embeddings are the trace of that corpus, viewed one token at a time.</p>
+          <p>Load GPT-2 124M, open Trace, Token Trajectory, type <span class="mono">king</span> and click Trace. The Layer-to-Layer Cosine Similarity chart compares the token's vector at each layer with its vector at the layer before. Layer 0 is the embedding.</p>
+          <p>The direction of the vector changes most at the two ends. It turns sharply in the first three steps, holds almost the same direction from layer 3 to layer 11, and turns again at the last step, where GPT-2 also applies its final layer normalisation. The Norm Profile chart shows the length over the same path: about 11 at layer 0, 2,580 at layer 3, 3,160 at layer 11 and 73 at layer 12.</p>
         </div>
-        <div class="readout" aria-hidden="false">
-          <h4>Nearest to " king" · cosine similarity · GPT-2 124M</h4>
-          <div class="tok"><b>" King"</b><span class="pct">0.74</span></div>
-          <div class="bar"><span style="width:74%"></span></div>
-          <div class="tok"><b>" prince"</b><span class="pct">0.61</span></div>
-          <div class="bar"><span style="width:61%"></span></div>
-          <div class="tok"><b>" queen"</b><span class="pct">0.57</span></div>
-          <div class="bar"><span style="width:57%"></span></div>
-          <div class="tok"><b>" monarch"</b><span class="pct">0.52</span></div>
-          <div class="bar"><span style="width:52%"></span></div>
-          <div class="tok"><b>" throne"</b><span class="pct">0.49</span></div>
-          <div class="bar"><span style="width:49%"></span></div>
+        <div class="readout">
+          <h4>"king" · cosine similarity between layers · GPT-2 124M</h4>
+          <div class="tok"><b>0 → 1</b><span class="pct">0.18</span></div>
+          <div class="bar"><span style="width:18%"></span></div>
+          <div class="tok"><b>1 → 2</b><span class="pct">0.85</span></div>
+          <div class="bar"><span style="width:85%"></span></div>
+          <div class="tok"><b>2 → 3</b><span class="pct">0.48</span></div>
+          <div class="bar"><span style="width:48%"></span></div>
+          <div class="tok"><b>3 → 4, and each step to 10 → 11</b><span class="pct">1.00</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+          <div class="tok"><b>11 → 12</b><span class="pct">0.03</span></div>
+          <div class="bar"><span style="width:3%"></span></div>
         </div>
       </div>
     </div>
@@ -290,16 +278,15 @@
 
   <section id="setup">
     <div class="wrap">
-      <p class="num">04 · Setup</p>
-      <h2>Install, run, load a model.</h2>
+      <h2>Setup: install, run, load a model</h2>
       <p class="lead-in">Vectorscope is two local processes: a Python backend that holds the model and a Next.js frontend that talks to it. Models cache to <span class="mono">~/.cache/huggingface/</span>; subsequent loads are near-instant.</p>
 
       <h3 style="margin-top:14px">Prerequisites</h3>
-      <ol class="steps">
+      <ul class="steps">
         <li>Python 3.9 or newer. Node.js 18 or newer. Git.</li>
         <li>Disk. GPT-2 is roughly 500 MB. Llama 3.2 1B is 2.5 GB. Mistral 7B is 14 GB.</li>
         <li>Memory. GPT-2 runs in 8 GB; 1B to 3B models want 16 GB; 7B wants 24 GB of unified memory on Apple Silicon or equivalent.</li>
-      </ol>
+      </ul>
 
       <h3 style="margin-top:34px">Clone and run</h3>
       <pre>git clone https://github.com/vector-lab-tools/vectorscope.git
@@ -321,29 +308,14 @@ npm run dev                   # open http://localhost:3000</pre>
       <h3 id="keys" style="margin-top:34px">Hugging Face keys for the gated models</h3>
       <p class="lead-in" style="margin-bottom:14px">This is the one setup step that trips every new user. You only need it for <b>Llama</b> and <b>Mistral</b>. GPT-2 and Qwen3 are ungated and work without an account.</p>
 
-      <div class="providers">
-
-        <div class="prov">
-          <h4>Ungated <span class="pill yes">no key</span></h4>
-          <p><b>GPT-2 124M</b> and <b>Qwen3 0.6B</b>. Load directly from the model picker. Nothing to configure. Gated presets are <b>Llama 3.2 1B</b>, <b>Llama 3.2 3B</b> and <b>Mistral 7B v0.3</b>. Other models can be added in <span class="key">backend/config/models.md</span>.</p>
-        </div>
-
-        <div class="prov">
-          <h4>Hugging Face account <span class="pill yes">free</span></h4>
-          <p>Sign up at <a href="https://huggingface.co/join">huggingface.co/join</a>. Confirm the email, downloads fail silently on an unconfirmed account.</p>
-        </div>
-
-        <div class="prov">
-          <h4>Access token <span class="pill yes">read scope</span></h4>
-          <p>Create at <a href="https://huggingface.co/settings/tokens">huggingface.co/settings/tokens</a>, prefix <span class="key">hf_</span>. Read scope is enough. Copy it on creation, Hugging Face will not show it again.</p>
-        </div>
-
-        <div class="prov">
-          <h4>Model licence <span class="pill no">per model</span></h4>
-          <p>Open <a href="https://huggingface.co/meta-llama/Llama-3.2-1B">Llama 3.2 1B</a> or <a href="https://huggingface.co/mistralai/Mistral-7B-v0.3">Mistral 7B v0.3</a> signed in, submit the short access form. Approval is usually within minutes. The page will say "You have been granted access".</p>
-        </div>
-
-      </div>
+      <p><b>Ungated models, no key.</b> <b>GPT-2 124M</b> and <b>Qwen3 0.6B</b> load directly from the model picker. Nothing to configure.</p>
+      <p><b>Gated models.</b> The gated presets are <b>Llama 3.2 1B</b>, <b>Llama 3.2 3B</b> and <b>Mistral 7B v0.3</b>. Other models can be added in <span class="key">backend/config/models.md</span>. For a gated model:</p>
+      <ol class="steps">
+        <li><b>Create a Hugging Face account (free).</b> Sign up at <a href="https://huggingface.co/join">huggingface.co/join</a>. Confirm the email, downloads fail silently on an unconfirmed account.</li>
+        <li><b>Request access to each model.</b> Open <a href="https://huggingface.co/meta-llama/Llama-3.2-1B">Llama 3.2 1B</a> or <a href="https://huggingface.co/mistralai/Mistral-7B-v0.3">Mistral 7B v0.3</a> signed in, submit the short access form. Approval is usually within minutes. The page will say "You have been granted access".</li>
+        <li><b>Create an access token (read scope).</b> Create at <a href="https://huggingface.co/settings/tokens">huggingface.co/settings/tokens</a>, prefix <span class="key">hf_</span>. Read scope is enough. Copy it on creation, Hugging Face will not show it again.</li>
+        <li><b>Log in from the backend's venv,</b> as below.</li>
+      </ol>
 
       <h3 style="margin-top:34px">Log in from the backend's venv</h3>
       <p class="lead-in" style="margin-bottom:14px">The token has to be visible to the Python process that will download the weights, which means the backend's activated virtual environment, not another shell. Stop the backend, then, in the same terminal with the venv still active:</p>
@@ -358,13 +330,13 @@ python main.py                        # restart the backend</pre>
       </div>
 
       <h3 style="margin-top:34px">Common failures</h3>
-      <ol class="steps">
+      <ul class="steps">
         <li><b>Frontend says "Backend unreachable".</b> Backend is not running or bound to another port. <span class="mono">curl http://localhost:8000/status</span> should return JSON.</li>
         <li><b>ModuleNotFoundError: torch.</b> The venv is not activated. <span class="mono">source backend/.venv/bin/activate</span> and retry.</li>
         <li><b>EADDRINUSE on port 3000.</b> Another Next dev server is running. Use <span class="mono">PORT=3001 npm run dev</span>.</li>
         <li><b>Device reports <span class="mono">cpu</span> on Apple Silicon.</b> Your PyTorch build is CPU-only. Reinstall from <a href="https://pytorch.org/get-started/locally/">pytorch.org</a> with the macOS wheels.</li>
         <li><b>Out of memory.</b> Pick a smaller preset. GPT-2 in 8 GB, 1B to 3B in 16 GB, 7B in 24 GB of unified memory.</li>
-      </ol>
+      </ul>
       <p class="lead-in" style="margin-top:18px">If it is not on this page, <a href="https://github.com/vector-lab-tools/vectorscope/issues">open an issue</a> on the tool's repository to report the problem. If you have a fix, a pull request is welcome.</p>
 
     </div>
@@ -372,8 +344,7 @@ python main.py                        # restart the backend</pre>
 
   <section id="faq">
     <div class="wrap">
-      <p class="num">05 · FAQ</p>
-      <h2>About the tool.</h2>
+      <h2>FAQ: about the tool</h2>
 
       <h3 style="margin-top:14px">When was Vectorscope first created?</h3>
       <div class="prose">
