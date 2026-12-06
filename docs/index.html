@@ -10,18 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Vectorscope: Vector Lab family style (cream paper, serif), deep petrol accent. Light default; dark via prefers-color-scheme or html[data-theme="dark"]. */
+  /* Vectorscope: Vector Lab family style (white ground, serif), deep petrol accent. Light default; dark via prefers-color-scheme or html[data-theme="dark"]. */
   :root {
-    --bg: #f6f2e9;
-    --surface: #fffdf8;
-    --surface-alt: #ece6d6;
-    --ink: #141518;
-    --muted: #5b5d66;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f5f6f8;
+    --ink: #181818;
+    --muted: #5a5d68;
     --accent: #1f5a7c;
     --accent-hover: #164560;
     --accent-text: #1a4d6b;
     --on-accent: #fff;
-    --rule: #e2d9c8;
+    --rule: #e2e4ea;
     --ok: #2f6b4f;
     --shadow: 0 1px 2px rgba(20,21,24,.04), 0 8px 28px rgba(20,21,24,.06);
     --serif: "Source Serif 4", Georgia, "Iowan Old Style", serif;
@@ -94,6 +94,8 @@
   .hero-fig img { width: 100%; }
 
   /* Sections */
+  section { scroll-margin-top: 40px; }
+  h3[id] { scroll-margin-top: 92px; }
   section { padding-block: 60px; border-bottom: 1px solid var(--rule); }
   h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 42px); line-height: 1.08; margin: 0 0 22px; max-width: 24ch; text-wrap: balance; }
   h3 { font-family: var(--display); font-weight: 600; font-size: 25px; margin: 0 0 6px; }
@@ -129,7 +131,7 @@
   .note { border: 1px solid var(--rule); background: var(--surface); border-radius: 10px; padding: 14px 18px; margin: 22px 0 0; }
   .note p { margin: 0; }
   .note strong { color: var(--accent-text); }
-  pre { background: var(--ink); color: #f3f1e8; border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; margin: 14px 0 0; }
+  pre { background: var(--ink); color: #f5f6f8; border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; margin: 14px 0 0; }
   :root[data-theme="dark"] pre, :root:not([data-theme="light"]) pre { background: #050a10; }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) pre { background: #141b22; } }
   .steps { padding-left: 0; list-style: none; margin: 10px 0 0; max-width: 70ch; }
@@ -193,7 +195,7 @@
       </div>
       <figure class="hero-fig">
         <a href="screenshots/01-overview.png" aria-label="Open the full-resolution overview">
-          <img src="screenshots/web/01-overview.webp" alt="Vectorscope's main view, with the model picker in the header and the Inspect, Trace and Critique tab groups below." width="1600" height="1000">
+          <img src="screenshots/web/01-overview.webp" alt="Vectorscope's Token Trajectory view: the path of the token king through the layers of GPT-2, drawn in three dimensions." width="1600" height="1000">
         </a>
       </figure>
     </div>
@@ -223,7 +225,7 @@
           <p>The input embedding table, the output projection head, their alignment, and per-head attention. The static objects a model carries before any input arrives. Mean norm, effective rank, isotropy, and the cosine between each token's input and output vectors.</p>
         </div>
         <figure>
-          <a href="screenshots/02-inspect-embedding-table.png"><img src="screenshots/web/02-inspect-embedding-table.webp" alt="The Embedding Table view: matrix statistics, a 3D projection of sampled tokens, and the norm distribution." width="1600" height="1000" loading="lazy"></a>
+          <a href="screenshots/02-inspect-embedding-table.png"><img src="screenshots/web/02-inspect-embedding-table.webp" alt="The Embedding Table view: matrix statistics and a 3D projection of 3,000 sampled tokens." width="1600" height="1000" loading="lazy"></a>
         </figure>
       </div>
 
@@ -233,8 +235,8 @@
           <p>Send a sequence through the model and instrument the forward pass. Watch one token travel the residual stream from layer to layer, probe hidden states at a chosen depth, stream the whole pipeline as NDJSON, or scrub autoregressive generation one step at a time. The Manifold Formation view plays layer-by-layer PCA as animation.</p>
         </div>
         <div class="thumbs">
-          <figure><a href="screenshots/03-trace-layer-probe.png"><img src="screenshots/web/03-trace-layer-probe.webp" alt="Layer Probe: token-token similarity heatmap and per-token norm bars at a chosen layer." width="1600" height="1000" loading="lazy"></a></figure>
-          <figure><a href="screenshots/04-trace-generation-vector.png"><img src="screenshots/web/04-trace-generation-vector.webp" alt="Generation Vector: six panels for one autoregressive run, with a scrubber." width="1600" height="1000" loading="lazy"></a></figure>
+          <figure><a href="screenshots/03-trace-layer-probe.png"><img src="screenshots/web/03-trace-layer-probe.webp" alt="Layer Probe: token-to-token cosine similarity heatmap at layer 8 for The cat sat on the mat." width="1600" height="1000" loading="lazy"></a></figure>
+          <figure><a href="screenshots/04-trace-generation-vector.png"><img src="screenshots/web/04-trace-generation-vector.webp" alt="Generation Vector: one generation run, with the completion as token chips, a step scrubber and six panel tabs." width="1600" height="1000" loading="lazy"></a></figure>
         </div>
       </div>
 
@@ -244,8 +246,8 @@
           <p>The Critique group implements contrastive activation addition. Phase 1 extracts a steering vector from paired positive and negative prompts. Phase 2 adds that vector back into the residual stream at a chosen layer, scaled by a coefficient, and lets you compare the baseline and steered completions side by side.</p>
         </div>
         <div class="thumbs">
-          <figure><a href="screenshots/05-critique-phase1.png"><img src="screenshots/web/05-critique-phase1.webp" alt="Grammar Steering phase 1: extraction readout with steering norm and separability by layer." width="1600" height="1000" loading="lazy"></a></figure>
-          <figure><a href="screenshots/06-critique-phase2.png"><img src="screenshots/web/06-critique-phase2.webp" alt="Grammar Steering phase 2: baseline and steered completions, scrubber for coefficient." width="1600" height="1000" loading="lazy"></a></figure>
+          <figure><a href="screenshots/05-critique-phase1.png"><img src="screenshots/web/05-critique-phase1.webp" alt="Grammar Steering phase 1: charts of steering vector norm and separability by layer." width="1600" height="1000" loading="lazy"></a></figure>
+          <figure><a href="screenshots/06-critique-phase2.png"><img src="screenshots/web/06-critique-phase2.webp" alt="Grammar Steering phase 2: completions of one prompt at scales of minus 3, 0 and plus 3." width="1600" height="1000" loading="lazy"></a></figure>
         </div>
       </div>
     </div>
