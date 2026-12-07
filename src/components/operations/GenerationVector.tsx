@@ -6,6 +6,7 @@ import { Play, Pause, SkipBack, SkipForward, ArrowLeftRight, ChevronDown, Chevro
 import OperationIntro from "@/components/OperationIntro";
 import PresetChipRow from "@/components/PresetChipRow";
 import ExportMenu from "@/components/ExportMenu";
+import { positions, tokenAxis, hoverLabels } from "@/lib/geometry/token-axis";
 import { useModel } from "@/context/ModelContext";
 import { GENERATION_VECTOR_PRESETS } from "@/lib/presets/defaults";
 
@@ -1823,8 +1824,9 @@ function PanelEmbedding({
         data={[
           {
             type: "bar",
-            x: labels,
+            x: positions(labels),
             y: allNorms,
+            customdata: hoverLabels(labels),
             marker: {
               color: labels.map((_, i) =>
                 i === focusX
@@ -1834,7 +1836,7 @@ function PanelEmbedding({
                   : "#C9A227"
               ),
             },
-            hovertemplate: "%{x}<br>norm: %{y:.3f}<extra></extra>",
+            hovertemplate: "%{customdata}<br>norm: %{y:.3f}<extra></extra>",
           },
         ]}
         layout={{
@@ -1842,7 +1844,7 @@ function PanelEmbedding({
           margin: { l: 40, r: 15, t: 10, b: 60 },
           paper_bgcolor: "transparent",
           plot_bgcolor: "transparent",
-          xaxis: { tickangle: -45, tickfont: { size: 9 } },
+          xaxis: { ...tokenAxis(labels), tickangle: -45, tickfont: { size: 9 } },
           yaxis: { title: "norm", gridcolor: "#E8E0D4" },
           font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
           shapes:
@@ -1935,14 +1937,15 @@ function PanelAttention({
           {
             type: "heatmap",
             z: focusedStep.attentionByLayer,
-            x: xLabels,
+            x: positions(xLabels),
+            text: focusedStep.attentionByLayer.map(() => hoverLabels(xLabels)),
             y: Array.from({ length: numLayers }, (_, i) => `L${i}`),
             colorscale: [
               [0, "#F5F0E8"],
               [0.5, "#C9A227"],
               [1, "#5B2333"],
             ],
-            hovertemplate: "layer %{y}<br>token: %{x}<br>weight: %{z:.4f}<extra></extra>",
+            hovertemplate: "layer %{y}<br>token: %{text}<br>weight: %{z:.4f}<extra></extra>",
           },
         ]}
         layout={{
@@ -1950,7 +1953,7 @@ function PanelAttention({
           margin: { l: 40, r: 15, t: 10, b: 60 },
           paper_bgcolor: "transparent",
           plot_bgcolor: "transparent",
-          xaxis: { tickangle: -45, tickfont: { size: 9 } },
+          xaxis: { ...tokenAxis(xLabels), tickangle: -45, tickfont: { size: 9 } },
           yaxis: { autorange: "reversed" },
           font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
         }}
@@ -2129,6 +2132,7 @@ function PanelOutput({
   }
 
   const top = focusedStep.topPredictions.slice(0, 10);
+  const topLabels = top.map((p) => (p.token === "\n" ? "↵" : p.token === " " ? "·" : p.token));
   const selectedIdx = top.findIndex((p) => p.tokenId === focusedStep.tokenId);
 
   return (
@@ -2157,11 +2161,12 @@ function PanelOutput({
             type: "bar",
             orientation: "h",
             x: top.map((p) => p.probability),
-            y: top.map((p) => (p.token === "\n" ? "↵" : p.token === " " ? "·" : p.token)),
+            y: positions(topLabels),
+            customdata: topLabels,
             marker: {
               color: top.map((_, i) => (i === selectedIdx ? "#5B2333" : "#C9A227")),
             },
-            hovertemplate: "%{y}<br>p = %{x:.4f}<extra></extra>",
+            hovertemplate: "%{customdata}<br>p = %{x:.4f}<extra></extra>",
           },
         ]}
         layout={{
@@ -2170,7 +2175,7 @@ function PanelOutput({
           paper_bgcolor: "transparent",
           plot_bgcolor: "transparent",
           xaxis: { title: "probability", gridcolor: "#E8E0D4" },
-          yaxis: { autorange: "reversed", tickfont: { family: "monospace" } },
+          yaxis: { ...tokenAxis(topLabels), autorange: "reversed", tickfont: { family: "monospace" } },
           font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
         }}
         config={{ displayModeBar: false }}

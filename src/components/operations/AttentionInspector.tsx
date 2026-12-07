@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { positions, tokenAxis, hoverLabels } from "@/lib/geometry/token-axis";
 import { useModel } from "@/context/ModelContext";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
@@ -206,8 +207,11 @@ export default function AttentionInspector() {
                   {
                     type: "heatmap",
                     z: currentAttn,
-                    x: result.tokens,
-                    y: result.tokens,
+                    x: positions(result.tokens),
+                    y: positions(result.tokens),
+                    text: hoverLabels(result.tokens).map((from) =>
+                      hoverLabels(result.tokens).map((to) => `From: ${from}<br>To: ${to}`)
+                    ),
                     colorscale: [
                       [0, "#F5F0E8"],
                       [0.2, "#D4C9B8"],
@@ -217,7 +221,7 @@ export default function AttentionInspector() {
                     ],
                     colorbar: { title: "Attn", thickness: 12 },
                     hovertemplate:
-                      "From: %{y}<br>To: %{x}<br>Weight: %{z:.4f}<extra></extra>",
+                      "%{text}<br>Weight: %{z:.4f}<extra></extra>",
                   },
                 ]}
                 layout={{
@@ -226,8 +230,8 @@ export default function AttentionInspector() {
                   margin: { l: 80, r: 15, t: 5, b: 60 },
                   paper_bgcolor: "transparent",
                   plot_bgcolor: "transparent",
-                  xaxis: { title: "Key (attending to)", side: "bottom" as const },
-                  yaxis: { title: "Query (from)", autorange: "reversed" as const },
+                  xaxis: { ...tokenAxis(result.tokens, Infinity), title: "Key (attending to)", side: "bottom" as const },
+                  yaxis: { ...tokenAxis(result.tokens, Infinity), title: "Query (from)", autorange: "reversed" as const },
                   font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
                 }}
                 config={{ displayModeBar: true, displaylogo: false }}

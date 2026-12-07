@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { positions, tokenAxis, hoverLabels } from "@/lib/geometry/token-axis";
 import { useModel } from "@/context/ModelContext";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
@@ -374,7 +375,9 @@ export default function FullTrace() {
                       {
                         type: "bar",
                         x: trace.output.topPredictions.slice(0, 10).map((p) => p.probability),
-                        y: trace.output.topPredictions.slice(0, 10).map((p) => `"${p.token.trim() || "\\n"}"`),
+                        y: trace.output.topPredictions.slice(0, 10).map((_, i) => i),
+                        customdata: trace.output.topPredictions.slice(0, 10).map((p) => JSON.stringify(p.token)),
+                        hovertemplate: "%{customdata}<br>p = %{x:.4f}<extra></extra>",
                         orientation: "h" as const,
                         marker: { color: "#5B2333", opacity: 0.8 },
                       },
@@ -385,7 +388,10 @@ export default function FullTrace() {
                       paper_bgcolor: "transparent",
                       plot_bgcolor: "transparent",
                       xaxis: { title: "Probability", gridcolor: "#E8E0D4" },
-                      yaxis: { autorange: "reversed" as const, gridcolor: "#E8E0D4" },
+                      yaxis: {
+                        ...tokenAxis(trace.output.topPredictions.slice(0, 10).map((p) => JSON.stringify(p.token))),
+                        autorange: "reversed" as const,
+                      },
                       font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 9 },
                     }}
                     config={{ displayModeBar: false }}
@@ -435,7 +441,8 @@ export default function FullTrace() {
                   {
                     type: "heatmap",
                     z: trace.layers.map((l) => l.norms),
-                    x: trace.tokenize.tokens,
+                    x: positions(trace.tokenize.tokens),
+                    text: trace.layers.map(() => hoverLabels(trace.tokenize!.tokens)),
                     y: trace.layers.map((l) => `Layer ${l.layer}`),
                     colorscale: [
                       [0, "#F5F0E8"],
@@ -444,7 +451,7 @@ export default function FullTrace() {
                       [1, "#5B2333"],
                     ],
                     colorbar: { title: "Norm", thickness: 12 },
-                    hovertemplate: "Token: %{x}<br>%{y}<br>Norm: %{z:.2f}<extra></extra>",
+                    hovertemplate: "Token: %{text}<br>%{y}<br>Norm: %{z:.2f}<extra></extra>",
                   },
                 ]}
                 layout={{
@@ -452,6 +459,7 @@ export default function FullTrace() {
                   margin: { l: 70, r: 15, t: 5, b: 40 },
                   paper_bgcolor: "transparent",
                   plot_bgcolor: "transparent",
+                  xaxis: tokenAxis(trace.tokenize.tokens),
                   font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 9 },
                 }}
                 config={{ displayModeBar: false }}

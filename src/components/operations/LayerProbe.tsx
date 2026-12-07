@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { positions, tokenAxis, hoverLabels } from "@/lib/geometry/token-axis";
 import { useModel } from "@/context/ModelContext";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
@@ -168,10 +169,13 @@ export default function LayerProbe() {
               data={[{
                 type: "heatmap",
                 z: result.tokenSimilarities,
-                x: result.tokens,
-                y: result.tokens,
+                x: positions(result.tokens),
+                y: positions(result.tokens),
+                text: hoverLabels(result.tokens).map((row) =>
+                  hoverLabels(result.tokens).map((col) => `${col} vs ${row}`)
+                ),
                 colorscale: [[0, "#F5F0E8"], [0.5, "#A67F6F"], [1, "#5B2333"]],
-                hovertemplate: "%{x} vs %{y}<br>cosine: %{z:.3f}<extra></extra>",
+                hovertemplate: "%{text}<br>cosine: %{z:.3f}<extra></extra>",
                 colorbar: { title: "cos", thickness: 12 },
               }]}
               layout={{
@@ -180,7 +184,8 @@ export default function LayerProbe() {
                 paper_bgcolor: "transparent",
                 plot_bgcolor: "transparent",
                 font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
-                xaxis: { side: "bottom" },
+                xaxis: { ...tokenAxis(result.tokens), side: "bottom" },
+                yaxis: tokenAxis(result.tokens, 30),
               }}
               config={{ displayModeBar: false }}
               style={{ width: "100%" }}
@@ -195,8 +200,10 @@ export default function LayerProbe() {
             <Plot
               data={[{
                 type: "bar",
-                x: result.tokens,
+                x: positions(result.tokens),
                 y: result.norms,
+                customdata: hoverLabels(result.tokens),
+                hovertemplate: "%{customdata}<br>norm: %{y:.2f}<extra></extra>",
                 marker: { color: "#5B2333", opacity: 0.8 },
               }]}
               layout={{
@@ -204,6 +211,7 @@ export default function LayerProbe() {
                 margin: { l: 40, r: 15, t: 5, b: 60 },
                 paper_bgcolor: "transparent",
                 plot_bgcolor: "transparent",
+                xaxis: tokenAxis(result.tokens),
                 yaxis: { title: "Norm", gridcolor: "#E8E0D4" },
                 font: { family: "Inter, sans-serif", color: "#4A4A4A", size: 10 },
               }}
