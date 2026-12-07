@@ -42,6 +42,7 @@ interface StepEvent {
   absolutePos: number;
   token: string;
   tokenId: number;
+  inputEmbedNorm: number;
   hiddenNorms: number[];
   layerDeltas: (number | null)[];
   attentionByLayer: number[][]; // [numLayers][contextLen]
@@ -1425,7 +1426,7 @@ function FocusedTokenDetail({
       {ts && inputNorm !== undefined && (
         <div className="pt-1.5 border-t border-parchment/60">
           <div className="font-sans text-[9px] text-slate uppercase tracking-wider mb-1">
-            Input embedding (layer 0)
+            Input embedding (table lookup)
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-0.5 font-mono text-[9px]">
             <div>
@@ -1789,11 +1790,11 @@ function PanelEmbedding({
 }) {
   if (!state.prompt) return null;
 
-  // Build norm series across all tokens: prompt uses inputEmbedNorms,
-  // generated tokens use the mean of their layer 0 hidden state norm.
-  const promptNorms = state.prompt.inputEmbedNorms;
-  const generatedLayer0Norms = state.steps.map((s) => s.hiddenNorms[0] ?? 0);
-  const allNorms = [...promptNorms, ...generatedLayer0Norms];
+  // Every bar is the norm of the token's own row in the embedding table.
+  const allNorms = [
+    ...state.prompt.inputEmbedNorms,
+    ...state.steps.map((s) => s.inputEmbedNorm),
+  ];
   const labels = [
     ...state.prompt.tokens.map((t) => (t === "\n" ? "↵" : t)),
     ...state.steps.map((s) => (s.token === "\n" ? "↵" : s.token)),
